@@ -1,0 +1,382 @@
+/* Selectable design styles. The default ("Evergreen") is plain style.css; each
+   block below restyles the same markup by overriding colours, type and shape.
+   Chosen in Settings > Appearance and stored with the other settings.
+   No fonts are downloaded: each style names a typeface and falls back to what
+   the computer already has. */
+
+/* --------------------------------------------------------- Page background
+   Pixel hills along the bottom of the window with a coin for a sun, behind the cards and
+   slightly out of focus. Shared by every style: the far hills take the style's accent, the
+   near one and the sun take --scene-gold. The drawings are masks, so only colours differ. */
+:root {
+  --scene-hill: var(--accent); --scene-gold: #f0ad1c; --scene-strength: .22;
+  --scene-hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1344' height='448' viewBox='0 0 1344 448'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-60' y='-60' width='1464' height='568'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-56 182h14V196h-14zM-42 154h14V210h-14zM-28 126h14V224h-14zM-14 98h14V238h-14zM0 84h14V252h-14zM14 70h14V252h-14zM28 70h14V252h-14zM42 70h14V252h-14zM56 84h14V252h-14zM70 98h14V266h-14zM84 112h14V280h-14zM98 112h14V294h-14zM112 126h14V308h-14zM126 126h14V322h-14zM140 126h14V322h-14zM154 126h14V322h-14zM168 126h14V308h-14zM182 126h14V280h-14zM196 140h14V252h-14zM210 140h14V238h-14zM224 168h14V224h-14zM238 182h14V210h-14zM252 196h14V210h-14zM336 210h14V224h-14zM350 196h14V224h-14zM364 168h14V224h-14zM378 154h14V238h-14zM392 126h14V252h-14zM406 126h14V280h-14zM420 112h14V308h-14zM434 112h14V322h-14zM448 112h14V336h-14zM462 112h14V322h-14zM476 126h14V308h-14zM490 112h14V294h-14zM504 112h14V280h-14zM518 98h14V252h-14zM532 98h14V252h-14zM546 84h14V238h-14zM560 84h14V238h-14zM574 84h14V252h-14zM588 84h14V238h-14zM602 98h14V238h-14zM616 126h14V224h-14zM630 140h14V210h-14zM644 168h14V196h-14zM700 224h14V238h-14zM714 224h14V266h-14zM728 210h14V294h-14zM742 196h14V308h-14zM756 196h14V308h-14zM770 182h14V308h-14zM784 168h14V308h-14zM798 168h14V294h-14zM812 168h14V280h-14zM826 168h14V280h-14zM840 168h14V280h-14zM854 168h14V280h-14zM868 168h14V280h-14zM882 154h14V280h-14zM896 140h14V266h-14zM910 112h14V252h-14zM924 98h14V224h-14zM938 70h14V210h-14zM952 56h14V196h-14zM966 56h14V182h-14zM980 56h14V196h-14zM994 70h14V210h-14zM1008 84h14V224h-14zM1022 112h14V252h-14zM1036 126h14V266h-14zM1050 154h14V280h-14zM1064 168h14V294h-14zM1078 182h14V294h-14zM1092 182h14V280h-14zM1106 182h14V280h-14zM1120 182h14V280h-14zM1134 182h14V294h-14zM1148 182h14V294h-14zM1162 182h14V308h-14zM1176 182h14V308h-14zM1190 196h14V308h-14zM1204 210h14V294h-14zM1218 210h14V266h-14zM1232 224h14V238h-14zM1288 182h14V196h-14zM1302 154h14V210h-14zM1316 126h14V224h-14zM1330 98h14V238h-14zM1344 84h14V252h-14zM1358 70h14V252h-14zM1372 70h14V252h-14zM1386 70h14V252h-14z' opacity='0.5'/%3E%3Cpath d='M-56 196h14V364h-14zM-42 210h14V364h-14zM-28 224h14V364h-14zM-14 238h14V364h-14zM0 252h14V378h-14zM14 252h14V378h-14zM28 252h14V392h-14zM42 252h14V406h-14zM56 252h14V406h-14zM70 266h14V392h-14zM84 280h14V378h-14zM98 294h14V364h-14zM112 308h14V336h-14zM126 322h14V336h-14zM140 322h14V336h-14zM154 322h14V336h-14zM168 308h14V350h-14zM182 280h14V350h-14zM196 252h14V350h-14zM210 238h14V350h-14zM224 224h14V350h-14zM238 210h14V350h-14zM252 210h14V364h-14zM266 224h14V378h-14zM280 224h14V392h-14zM294 224h14V406h-14zM308 224h14V406h-14zM322 224h14V392h-14zM336 224h14V378h-14zM350 224h14V364h-14zM364 224h14V350h-14zM378 238h14V350h-14zM392 252h14V350h-14zM406 280h14V350h-14zM420 308h14V350h-14zM434 322h14V350h-14zM462 322h14V336h-14zM476 308h14V336h-14zM490 294h14V350h-14zM504 280h14V364h-14zM518 252h14V378h-14zM532 252h14V392h-14zM546 238h14V406h-14zM560 238h14V406h-14zM574 252h14V392h-14zM588 238h14V378h-14zM602 238h14V378h-14zM616 224h14V364h-14zM630 210h14V364h-14zM644 196h14V364h-14zM658 196h14V364h-14zM672 196h14V350h-14zM686 224h14V350h-14zM700 238h14V336h-14zM714 266h14V322h-14zM728 294h14V322h-14zM742 308h14V336h-14zM756 308h14V350h-14zM770 308h14V364h-14zM784 308h14V392h-14zM798 294h14V392h-14zM812 280h14V392h-14zM826 280h14V392h-14zM840 280h14V378h-14zM854 280h14V378h-14zM868 280h14V378h-14zM882 280h14V378h-14zM896 266h14V378h-14zM910 252h14V378h-14zM924 224h14V364h-14zM938 210h14V350h-14zM952 196h14V336h-14zM966 182h14V322h-14zM980 196h14V322h-14zM994 210h14V336h-14zM1008 224h14V350h-14zM1022 252h14V364h-14zM1036 266h14V378h-14zM1050 280h14V378h-14zM1064 294h14V378h-14zM1078 294h14V378h-14zM1092 280h14V378h-14zM1106 280h14V378h-14zM1120 280h14V392h-14zM1134 294h14V392h-14zM1148 294h14V392h-14zM1162 308h14V378h-14zM1176 308h14V364h-14zM1190 308h14V350h-14zM1204 294h14V336h-14zM1218 266h14V322h-14zM1232 238h14V322h-14zM1246 224h14V336h-14zM1260 196h14V350h-14zM1274 196h14V350h-14zM1288 196h14V364h-14zM1302 210h14V364h-14zM1316 224h14V364h-14zM1330 238h14V364h-14zM1344 252h14V378h-14zM1358 252h14V378h-14zM1372 252h14V392h-14zM1386 252h14V406h-14z' opacity='1'/%3E%3C/g%3E%3C/svg%3E");
+  --scene-near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1344' height='448' viewBox='0 0 1344 448'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-60' y='-60' width='1464' height='568'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-56 488V364H-42V364H-28V364H-14V364H0V378H14V378H28V392H42V406H56V406H70V392H84V378H98V364H112V336H126V336H140V336H154V336H168V350H182V350H196V350H210V350H224V350H238V350H252V364H266V378H280V392H294V406H308V406H322V392H336V378H350V364H364V350H378V350H392V350H406V350H420V350H434V350H448V336H462V336H476V336H490V350H504V364H518V378H532V392H546V406H560V406H574V392H588V378H602V378H616V364H630V364H644V364H658V364H672V350H686V350H700V336H714V322H728V322H742V336H756V350H770V364H784V392H798V392H812V392H826V392H840V378H854V378H868V378H882V378H896V378H910V378H924V364H938V350H952V336H966V322H980V322H994V336H1008V350H1022V364H1036V378H1050V378H1064V378H1078V378H1092V378H1106V378H1120V392H1134V392H1148V392H1162V378H1176V364H1190V350H1204V336H1218V322H1232V322H1246V336H1260V350H1274V350H1288V364H1302V364H1316V364H1330V364H1344V378H1358V378H1372V392H1386V406H1400V488z' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+  --scene-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-60' y='-60' width='240' height='240'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cg transform='translate(24 24) scale(9)' opacity='.85'%3E%3Cpath d='M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z' opacity='1'/%3E%3Cpath d='M2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1z' opacity='0.45'/%3E%3Cpath d='M3 2h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1z' opacity='0.9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) { :root { --scene-gold: #d9a233; --scene-strength: .3; } }
+html[data-theme="terminal"], html[data-theme="midnight"] { --scene-gold: #d9a233; --scene-strength: .3; }   /* always dark */
+html[data-theme="mono"] { --scene-gold: #8a8a8a; }   /* black and white only */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before { background: var(--scene-hill); opacity: var(--scene-strength); -webkit-mask: var(--scene-hills) center bottom / auto 448px repeat-x; mask: var(--scene-hills) center bottom / auto 448px repeat-x; }
+body::after { background: var(--scene-gold); -webkit-mask: var(--scene-near) center bottom / auto 448px repeat-x, var(--scene-sun) right 0 top 126px no-repeat, radial-gradient(340px 340px at calc(100% - 60px) 186px, rgb(0 0 0 / .26), transparent); mask: var(--scene-near) center bottom / auto 448px repeat-x, var(--scene-sun) right 0 top 126px no-repeat, radial-gradient(340px 340px at calc(100% - 60px) 186px, rgb(0 0 0 / .26), transparent); }
+/* No room for the sun beside the cards: leave it out so it never sits behind text */
+@media (max-width: 1230px) { body::after { -webkit-mask: var(--scene-near) center bottom / auto 448px repeat-x; mask: var(--scene-near) center bottom / auto 448px repeat-x; } }
+@media (max-width: 760px) { body::before, body::after { -webkit-mask-size: auto 300px; mask-size: auto 300px; } }
+@media print { body::before, body::after { display: none; } }
+/* Small print that sits on the page rather than on a card */
+.freshness .fresh-summary, .freshness .hint { color: color-mix(in srgb, var(--text) 70%, var(--muted)); }
+
+/* ------------------------------------------------------------------ Cupertino
+   In the spirit of Apple's Human Interface Guidelines: system type, grouped
+   grey background, soft borderless cards, blue accent, translucent header. */
+html[data-theme="cupertino"] {
+  --bg: #f2f2f7; --card: #ffffff; --text: #1c1c1e; --muted: #6e6e73; --line: #e5e5ea;
+  --accent: #0066cc; --accent-text: #ffffff; --accent-soft: #e5f1ff;
+  --warn-bg: #fff4d6; --warn-line: #ffe08a; --danger: #d70015; --est: #8e5bd6;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="cupertino"] {
+    --bg: #000000; --card: #1c1c1e; --text: #f5f5f7; --muted: #98989f; --line: #38383a;
+    --accent: #409cff; --accent-text: #001a33; --accent-soft: #10294a;
+    --warn-bg: #3a2f0b; --warn-line: #6b5617; --danger: #ff6961; --est: #bf9bff;
+  }
+}
+html[data-theme="cupertino"] body { font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif; letter-spacing: -0.01em; }
+html[data-theme="cupertino"] h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+html[data-theme="cupertino"] .top { background: color-mix(in srgb, var(--card) 78%, transparent); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
+html[data-theme="cupertino"] .card, html[data-theme="cupertino"] .stat { border-color: transparent; border-radius: 16px; }
+html[data-theme="cupertino"] .btn, html[data-theme="cupertino"] input, html[data-theme="cupertino"] select { border-radius: 10px; }
+html[data-theme="cupertino"] .btn { border-color: transparent; background: color-mix(in srgb, var(--muted) 14%, transparent); font-weight: 500; }
+html[data-theme="cupertino"] .btn.primary { background: var(--accent); }
+html[data-theme="cupertino"] .btn.link { background: none; }
+html[data-theme="cupertino"] dialog { border-radius: 18px; border-color: transparent; }
+html[data-theme="cupertino"] .market-switch { background: color-mix(in srgb, var(--muted) 16%, transparent); border-color: transparent; border-radius: 11px; padding: 3px; }
+html[data-theme="cupertino"] .market-switch button { border-radius: 8px; font-weight: 500; }
+html[data-theme="cupertino"] .market-switch button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, .16); }
+html[data-theme="cupertino"] th { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; }
+html[data-theme="cupertino"] .tl-date { border-radius: 12px; }
+/* Cards stand clear of the scene: a soft shadow, a fine edge and firmer grey text */
+html[data-theme="cupertino"] { --muted: #5a5a60; --lift: 0 0 0 1px rgb(20 40 80 / .07), 0 2px 4px rgb(20 40 80 / .06), 0 10px 28px rgb(20 40 80 / .13); }
+@media (prefers-color-scheme: dark) { html[data-theme="cupertino"] { --muted: #a9a9b0; --lift: 0 0 0 1px rgb(255 255 255 / .11), 0 10px 30px rgb(0 0 0 / .6); } }
+html[data-theme="cupertino"] main .card, html[data-theme="cupertino"] main .stats.joined, html[data-theme="cupertino"] main .stats:not(.joined) .stat { box-shadow: var(--lift); }
+
+/* ------------------------------------------------------------------- Material
+   In the spirit of Google's Material 3: neutral surfaces with a purple accent,
+   fully rounded buttons, large corner radii, no hairline borders. */
+html[data-theme="material"] {
+  --bg: #f6f6f7; --card: #ffffff; --text: #1c1c1f; --muted: #5f5f66; --line: #d9d9de;
+  --accent: #b93f06; --accent-text: #ffffff; --accent-soft: #ffedd5;   /* orange; 5.6:1 with white, 4.9:1 on its soft tint */
+  --warn-bg: #fff0d1; --warn-line: #f2d48a; --danger: #b3261e; --est: #5f5f66;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="material"] {
+    --bg: #121214; --card: #1e1e21; --text: #e6e6ea; --muted: #b4b4bc; --line: #3d3d43;
+    --accent: #fdba74; --accent-text: #431407; --accent-soft: #4a2713;
+    --warn-bg: #3d2f0c; --warn-line: #6b5617; --danger: #f2b8b5; --est: #b4b4bc;
+  }
+}
+html[data-theme="material"] body { font-family: Roboto, "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+html[data-theme="material"] h1 { font-size: 22px; font-weight: 400; }
+html[data-theme="material"] h2 { font-weight: 500; }
+html[data-theme="material"] .top { background: var(--bg); border-bottom-color: transparent; }
+html[data-theme="material"] .card, html[data-theme="material"] .stat { border-color: transparent; border-radius: 20px; }
+html[data-theme="material"] .btn { border-radius: 999px; padding-left: 18px; padding-right: 18px; border-color: var(--line); background: transparent; color: var(--accent); font-weight: 500; }
+html[data-theme="material"] .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+html[data-theme="material"] .btn.icon { padding: 0; border-color: transparent; color: var(--text); }
+html[data-theme="material"] .btn.small { padding-left: 14px; padding-right: 14px; }
+html[data-theme="material"] .btn.link { padding: 0; border: 0; color: var(--danger); }
+html[data-theme="material"] input, html[data-theme="material"] select { border-radius: 6px; border-color: var(--muted); background: transparent; }
+html[data-theme="material"] dialog { border-radius: 28px; border-color: transparent; background: var(--card); }
+html[data-theme="material"] .market-switch { border-radius: 999px; padding: 0; overflow: hidden; background: transparent; border-color: var(--muted); gap: 0; }
+html[data-theme="material"] .market-switch button { border-radius: 0; font-weight: 500; }
+html[data-theme="material"] .market-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); }
+html[data-theme="material"] .badge { border-radius: 8px; }
+html[data-theme="material"] .tl-date { border-radius: 16px; }
+html[data-theme="material"] .tl-month, html[data-theme="material"] .grp { background: var(--bg); }
+html[data-theme="material"] th { text-transform: none; letter-spacing: .01em; font-size: 13px; font-weight: 500; }
+
+/* --------------------------------------------------------------------- Carbon
+   In the spirit of IBM's Carbon: square corners, a strict grey scale, one
+   strong blue, a dark product header, dense and businesslike. */
+html[data-theme="carbon"] {
+  --bg: #f4f4f4; --card: #ffffff; --text: #161616; --muted: #525252; --line: #e0e0e0;
+  --accent: #0f62fe; --accent-text: #ffffff; --accent-soft: #edf5ff;
+  --warn-bg: #fcf4d6; --warn-line: #f1c21b; --danger: #da1e28; --est: #8a3ffc;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="carbon"] {
+    --bg: #161616; --card: #262626; --text: #f4f4f4; --muted: #c6c6c6; --line: #393939;
+    --accent: #78a9ff; --accent-text: #161616; --accent-soft: #001d6c;
+    --warn-bg: #3a3000; --warn-line: #8e6a00; --danger: #ff8389; --est: #be95ff;
+  }
+}
+html[data-theme="carbon"] body { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 14px; }
+html[data-theme="carbon"] *, html[data-theme="carbon"] *::before { border-radius: 0 !important; }
+html[data-theme="carbon"] .dot-status, html[data-theme="carbon"] .bell-count { border-radius: 999px !important; }
+html[data-theme="carbon"] h1 { font-size: 16px; font-weight: 600; letter-spacing: .01em; }
+html[data-theme="carbon"] h2 { font-size: 18px; font-weight: 400; }
+html[data-theme="carbon"] .top { background: #161616; color: #f4f4f4; border-bottom-color: #393939; padding-top: 8px; padding-bottom: 8px; }
+html[data-theme="carbon"] .top .btn { background: transparent; color: #f4f4f4; border-color: transparent; }
+html[data-theme="carbon"] .top .btn.primary { background: #0f62fe; color: #ffffff; }
+html[data-theme="carbon"] .btn { padding: 8px 16px; }
+html[data-theme="carbon"] .btn.small { padding: 5px 12px; }
+html[data-theme="carbon"] .btn.icon, html[data-theme="carbon"] .btn.link { padding: 0; }
+html[data-theme="carbon"] input, html[data-theme="carbon"] select { background: var(--bg); border-color: transparent; border-bottom-color: var(--muted); }
+html[data-theme="carbon"] .shares-input { background: transparent; border-color: transparent; }
+html[data-theme="carbon"] thead th { background: var(--line); color: var(--text); text-transform: none; letter-spacing: 0; font-size: 13px; }
+html[data-theme="carbon"] .tl-month, html[data-theme="carbon"] .grp { background: var(--line); }
+html[data-theme="carbon"] .stat .value { font-weight: 300; font-size: 28px; }
+html[data-theme="carbon"] .market-switch { padding: 0; gap: 0; }
+
+/* --------------------------------------------------------------------- Ledger
+   An editorial, printed-report look: serif headings, warm paper, ink-dark
+   text, thin rules instead of boxes. */
+html[data-theme="ledger"] {
+  --bg: #faf7f0; --card: #fffdf8; --text: #1c1917; --muted: #6b6257; --line: #ded6c6;
+  --accent: #1e3a5f; --accent-text: #fffdf8; --accent-soft: #e6ecf3;
+  --warn-bg: #fbf0d0; --warn-line: #e3c877; --danger: #9b2226; --est: #7a4e9a;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="ledger"] {
+    --bg: #171512; --card: #1f1c18; --text: #efe9dd; --muted: #a59c8d; --line: #3a352d;
+    --accent: #e0b972; --accent-text: #1f1c18; --accent-soft: #3a3120;
+    --warn-bg: #3a2f10; --warn-line: #6b5617; --danger: #f0958f; --est: #c9a6e4;
+  }
+}
+html[data-theme="ledger"] body { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 15.5px; }
+html[data-theme="ledger"] h1, html[data-theme="ledger"] h2, html[data-theme="ledger"] h3 { font-weight: 600; letter-spacing: -0.01em; }
+html[data-theme="ledger"] h1 { font-size: 24px; font-style: italic; }
+html[data-theme="ledger"] .btn, html[data-theme="ledger"] input, html[data-theme="ledger"] select,
+html[data-theme="ledger"] th, html[data-theme="ledger"] .badge, html[data-theme="ledger"] .tl-date span,
+html[data-theme="ledger"] .label, html[data-theme="ledger"] .sub { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+html[data-theme="ledger"] .card, html[data-theme="ledger"] .stat, html[data-theme="ledger"] .btn,
+html[data-theme="ledger"] input, html[data-theme="ledger"] select, html[data-theme="ledger"] dialog,
+html[data-theme="ledger"] .tl-date, html[data-theme="ledger"] .market-switch, html[data-theme="ledger"] .market-switch button { border-radius: 3px; }
+html[data-theme="ledger"] .stat { border-width: 2px 0 0; border-top-color: var(--text); background: transparent; padding-left: 0; }
+html[data-theme="ledger"] .stat .value { font-size: 28px; font-weight: 600; }
+html[data-theme="ledger"] .card { border-width: 2px 0 1px; border-top-color: var(--text); }
+html[data-theme="ledger"] .top { background: var(--bg); border-bottom: 3px double var(--text); }
+html[data-theme="ledger"] .co, html[data-theme="ledger"] .tl-date b { font-weight: 600; }
+html[data-theme="ledger"] th { letter-spacing: .08em; font-size: 11px; }
+
+/* ------------------------------------------------------------------- Terminal
+   A trading-desk look: always dark, monospaced figures, tight spacing, green
+   for money. Ignores the computer's light/dark setting. */
+html[data-theme="terminal"] {
+  --bg: #0b0e11; --card: #12161c; --text: #d7dde5; --muted: #7d8794; --line: #232a33;
+  --accent: #00c087; --accent-text: #04140f; --accent-soft: #0c2a22;
+  --warn-bg: #2a2209; --warn-line: #6b5617; --danger: #ff5b5b; --est: #f0b90b;
+  color-scheme: dark;
+}
+html[data-theme="terminal"] body { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; }
+html[data-theme="terminal"] h1 { font-size: 15px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+html[data-theme="terminal"] h2, html[data-theme="terminal"] h3 { text-transform: uppercase; letter-spacing: .08em; font-size: 12.5px; color: var(--muted); }
+html[data-theme="terminal"] .card, html[data-theme="terminal"] .stat, html[data-theme="terminal"] .btn,
+html[data-theme="terminal"] input, html[data-theme="terminal"] select, html[data-theme="terminal"] dialog,
+html[data-theme="terminal"] .tl-date, html[data-theme="terminal"] .badge, html[data-theme="terminal"] .market-switch,
+html[data-theme="terminal"] .market-switch button, html[data-theme="terminal"] .notif { border-radius: 4px; }
+html[data-theme="terminal"] .stat .value { color: var(--accent); font-weight: 500; }
+html[data-theme="terminal"] .tl-amt strong { color: var(--accent); font-weight: 500; }
+html[data-theme="terminal"] .btn { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; }
+html[data-theme="terminal"] .btn.link { text-transform: none; letter-spacing: 0; }
+html[data-theme="terminal"] th, html[data-theme="terminal"] td, html[data-theme="terminal"] .tl-row { padding-top: 7px; padding-bottom: 7px; }
+html[data-theme="terminal"] .badge.dash, html[data-theme="terminal"] .badge.est { color: var(--est); border-color: var(--est); }
+html[data-theme="terminal"] dialog::backdrop { background: rgba(0, 0, 0, .65); }
+
+/* ------------------------------------------------------- Appearance picker */
+.theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-option { display: grid; gap: 6px; text-align: left; font: inherit; font-size: 13px; color: var(--text); background: none; border: 1px solid var(--line); border-radius: 10px; padding: 8px; cursor: pointer; }
+.theme-option:hover { border-color: var(--muted); }
+.theme-option[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.theme-option strong { font-weight: 600; }
+.theme-option small { color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+.theme-swatch { display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid rgba(128, 128, 128, .35); }
+.theme-swatch i { flex: 1; }
+.theme-swatch i:last-child { flex: 0 0 34%; }
+/* Material: share-count fields in the companies table stay borderless until used */
+html[data-theme="material"] .shares-input { border-color: transparent; }
+html[data-theme="material"] tr:hover .shares-input, html[data-theme="material"] .shares-input:focus { border-color: var(--muted); }
+
+/* ===================================================== Second set of styles */
+
+/* --------------------------------------------------------------------- Fluent
+   In the spirit of Microsoft's Fluent 2: soft grey canvas, white cards lifted
+   by a faint shadow, small 4px corners, a calm blue. */
+html[data-theme="fluent"] {
+  --bg: #f5f5f5; --card: #ffffff; --text: #242424; --muted: #616161; --line: #e0e0e0;
+  --accent: #0f6cbd; --accent-text: #ffffff; --accent-soft: #ebf3fc;
+  --warn-bg: #fff9e6; --warn-line: #f2d98a; --danger: #c50f1f; --est: #5c2e91;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="fluent"] {
+    --bg: #1f1f1f; --card: #292929; --text: #ffffff; --muted: #adadad; --line: #3d3d3d;
+    --accent: #479ef5; --accent-text: #0a2e4a; --accent-soft: #0e2c47;
+    --warn-bg: #3a300b; --warn-line: #6b5617; --danger: #f1707b; --est: #b99be0;
+  }
+}
+html[data-theme="fluent"] body { font-family: "Segoe UI Variable", "Segoe UI", -apple-system, "Helvetica Neue", sans-serif; font-size: 14px; }
+html[data-theme="fluent"] h1 { font-size: 20px; font-weight: 600; }
+html[data-theme="fluent"] .card, html[data-theme="fluent"] .stat { border-color: transparent; border-radius: 8px; box-shadow: 0 0 2px rgba(0, 0, 0, .12), 0 2px 4px rgba(0, 0, 0, .10); }
+html[data-theme="fluent"] .btn, html[data-theme="fluent"] input, html[data-theme="fluent"] select,
+html[data-theme="fluent"] .badge, html[data-theme="fluent"] .tl-date { border-radius: 4px; }
+html[data-theme="fluent"] .btn { border-color: #d1d1d1; font-weight: 600; }
+html[data-theme="fluent"] .btn.primary { border-color: var(--accent); }
+html[data-theme="fluent"] .btn.link { border: 0; }
+html[data-theme="fluent"] input, html[data-theme="fluent"] select { border-color: #d1d1d1; border-bottom-color: var(--muted); }
+html[data-theme="fluent"] .shares-input { border-color: transparent; }
+html[data-theme="fluent"] dialog { border-radius: 8px; border-color: transparent; box-shadow: 0 8px 28px rgba(0, 0, 0, .22); }
+html[data-theme="fluent"] .market-switch { border-radius: 6px; padding: 2px; gap: 2px; background: var(--card); }
+html[data-theme="fluent"] .market-switch button { border-radius: 4px; font-weight: 400; position: relative; }
+html[data-theme="fluent"] .market-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+html[data-theme="fluent"] .market-switch button[aria-pressed="true"] .seg-meta { color: inherit; opacity: .85; }
+html[data-theme="fluent"] th { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; }
+
+/* --------------------------------------------------------------------- Primer
+   In the spirit of GitHub's Primer: crisp 1px borders, 6px corners, a green
+   primary button, blue for links and selection, compact and technical. */
+html[data-theme="primer"] {
+  --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #59636e; --line: #d1d9e0;
+  --accent: #1f883d; --accent-text: #ffffff; --accent-soft: #dafbe1;
+  --warn-bg: #fff8c5; --warn-line: #eac54f; --danger: #d1242f; --est: #8250df;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="primer"] {
+    --bg: #0d1117; --card: #151b23; --text: #f0f6fc; --muted: #9198a1; --line: #3d444d;
+    --accent: #3fb950; --accent-text: #04260f; --accent-soft: #12261e;
+    --warn-bg: #2e2a0f; --warn-line: #6b5617; --danger: #f85149; --est: #ab7df8;
+  }
+}
+html[data-theme="primer"] body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 14px; }
+html[data-theme="primer"] h1 { font-size: 16px; font-weight: 600; }
+html[data-theme="primer"] h2 { font-size: 15px; font-weight: 600; }
+html[data-theme="primer"] .top { background: var(--bg); padding-top: 10px; padding-bottom: 10px; }
+html[data-theme="primer"] .card, html[data-theme="primer"] .stat, html[data-theme="primer"] .btn,
+html[data-theme="primer"] input, html[data-theme="primer"] select, html[data-theme="primer"] .tl-date,
+html[data-theme="primer"] .market-switch, html[data-theme="primer"] .market-switch button, html[data-theme="primer"] .notif { border-radius: 6px; }
+html[data-theme="primer"] dialog { border-radius: 12px; }
+html[data-theme="primer"] .btn { background: var(--bg); font-weight: 500; padding: 5px 12px; }
+html[data-theme="primer"] .btn.primary { background: var(--accent); }
+html[data-theme="primer"] .btn.icon, html[data-theme="primer"] .btn.link { padding: 0; }
+html[data-theme="primer"] .btn.link { background: none; }
+html[data-theme="primer"] .card-head { background: var(--bg); border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+html[data-theme="primer"] .market-switch { background: color-mix(in srgb, var(--muted) 12%, transparent); padding: 2px; }
+html[data-theme="primer"] .market-switch button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+html[data-theme="primer"] .badge { border-radius: 999px; }
+html[data-theme="primer"] .badge.ok { color: #116329; }
+@media (prefers-color-scheme: dark) { html[data-theme="primer"] .badge.ok { color: var(--accent); } }
+html[data-theme="primer"] th { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; }
+html[data-theme="primer"] .stat .value { font-size: 22px; font-weight: 600; }
+html[data-theme="primer"] th, html[data-theme="primer"] td, html[data-theme="primer"] .tl-row { padding-top: 8px; padding-bottom: 8px; }
+
+/* -------------------------------------------------------------------- Polaris
+   In the spirit of Shopify's Polaris: warm grey canvas, soft rounded white
+   cards with a hairline shadow, near-black buttons, friendly and merchant-like. */
+html[data-theme="polaris"] {
+  --bg: #f1f1f1; --card: #ffffff; --text: #303030; --muted: #616161; --line: #e3e3e3;
+  --accent: #303030; --accent-text: #ffffff; --accent-soft: #ececec;
+  --warn-bg: #fff5d1; --warn-line: #f0d27a; --danger: #c5280c; --est: #6f4bb2;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="polaris"] {
+    --bg: #1a1a1a; --card: #262626; --text: #e3e3e3; --muted: #a8a8a8; --line: #3a3a3a;
+    --accent: #f1f1f1; --accent-text: #1a1a1a; --accent-soft: #333333;
+    --warn-bg: #3a2f0b; --warn-line: #6b5617; --danger: #f47b63; --est: #b9a0e8;
+  }
+}
+html[data-theme="polaris"] body { font-family: Inter, -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", sans-serif; font-size: 14px; }
+html[data-theme="polaris"] h1 { font-size: 20px; font-weight: 700; }
+html[data-theme="polaris"] .top { background: #1a1a1a; color: #e3e3e3; border-bottom-color: #1a1a1a; }
+html[data-theme="polaris"] .top .btn { background: #303030; color: #e3e3e3; border-color: #303030; }
+html[data-theme="polaris"] .top .btn.primary { background: #ffffff; color: #1a1a1a; border-color: #ffffff; }
+html[data-theme="polaris"] .card, html[data-theme="polaris"] .stat { border-color: transparent; border-radius: 12px; box-shadow: 0 1px 0 rgba(26, 26, 26, .07), 0 0 0 1px rgba(26, 26, 26, .06); }
+html[data-theme="polaris"] .btn { border-radius: 8px; font-weight: 550; box-shadow: 0 1px 0 rgba(26, 26, 26, .12); }
+html[data-theme="polaris"] .btn.primary { box-shadow: inset 0 -1px 0 1px rgba(0, 0, 0, .8); }
+html[data-theme="polaris"] .btn.link { box-shadow: none; }
+html[data-theme="polaris"] input, html[data-theme="polaris"] select { border-radius: 8px; border-color: #8a8a8a; }
+html[data-theme="polaris"] .shares-input { border-color: transparent; }
+html[data-theme="polaris"] dialog { border-radius: 16px; border-color: transparent; }
+html[data-theme="polaris"] .market-switch { border-color: transparent; background: color-mix(in srgb, var(--muted) 14%, transparent); border-radius: 10px; padding: 3px; }
+html[data-theme="polaris"] .market-switch button { border-radius: 8px; }
+html[data-theme="polaris"] .market-switch button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
+html[data-theme="polaris"] .badge { border-radius: 8px; }
+html[data-theme="polaris"] .badge.ok { background: #cdfee1; color: #0c5132; }
+html[data-theme="polaris"] .tl-date { border-radius: 10px; }
+html[data-theme="polaris"] .tl-amt strong, html[data-theme="polaris"] .stat .value { font-weight: 650; }
+html[data-theme="polaris"] th { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 550; }
+@media (prefers-color-scheme: dark) {
+  html[data-theme="polaris"] .badge.ok { background: #0c5132; color: #cdfee1; }
+}
+
+/* ----------------------------------------------------------------------- Mono
+   In the spirit of Vercel's Geist: pure black and white, hairline borders,
+   tight type, no colour except where it carries meaning. */
+html[data-theme="mono"] {
+  --bg: #fafafa; --card: #ffffff; --text: #000000; --muted: #666666; --line: #eaeaea;
+  --accent: #000000; --accent-text: #ffffff; --accent-soft: #f2f2f2;
+  --warn-bg: #fff8e6; --warn-line: #f5d79b; --danger: #c62a2f; --est: #7928ca;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="mono"] {
+    --bg: #000000; --card: #0a0a0a; --text: #ededed; --muted: #a1a1a1; --line: #2e2e2e;
+    --accent: #ededed; --accent-text: #000000; --accent-soft: #1a1a1a;
+    --warn-bg: #2a2209; --warn-line: #6b5617; --danger: #ff6369; --est: #bf7af0;
+  }
+}
+html[data-theme="mono"] body { font-family: Geist, Inter, -apple-system, "Helvetica Neue", sans-serif; font-size: 14px; letter-spacing: -0.006em; }
+html[data-theme="mono"] h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+html[data-theme="mono"] h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+html[data-theme="mono"] .card, html[data-theme="mono"] .stat, html[data-theme="mono"] dialog { border-radius: 8px; }
+html[data-theme="mono"] .btn, html[data-theme="mono"] input, html[data-theme="mono"] select,
+html[data-theme="mono"] .tl-date, html[data-theme="mono"] .market-switch button { border-radius: 6px; }
+html[data-theme="mono"] .btn { font-weight: 500; }
+html[data-theme="mono"] .market-switch { border-radius: 8px; padding: 3px; }
+html[data-theme="mono"] .stat .value { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; }
+html[data-theme="mono"] .stat .label, html[data-theme="mono"] th { text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace; }
+html[data-theme="mono"] .num, html[data-theme="mono"] .tl-amt, html[data-theme="mono"] .tl-date b { font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace; font-size: .95em; }
+html[data-theme="mono"] .badge { border-radius: 999px; font-weight: 500; }
+html[data-theme="mono"] .badge.ok { background: transparent; border-color: var(--text); color: var(--text); }
+html[data-theme="mono"] .tl-month, html[data-theme="mono"] .grp { background: var(--bg); }
+html[data-theme="mono"] .dot-status.ok { background: #0070f3; }
+
+/* ------------------------------------------------------------------- Midnight
+   A modern product-tool look: deep indigo-black, soft glowing violet accent,
+   low-contrast borders, generous rounding. Always dark. */
+html[data-theme="midnight"] {
+  --bg: #0d0e14; --card: #151722; --text: #e6e7ee; --muted: #8b8fa3; --line: #23263a;
+  --accent: #8b7bff; --accent-text: #0d0e14; --accent-soft: #211f3f;
+  --warn-bg: #2b230d; --warn-line: #6b5617; --danger: #ff7a85; --est: #5cc8ff;
+  color-scheme: dark;
+}
+html[data-theme="midnight"] body { font-family: Inter, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif; font-size: 14.5px; }
+html[data-theme="midnight"] h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+html[data-theme="midnight"] .top { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+html[data-theme="midnight"] .card, html[data-theme="midnight"] .stat { border-radius: 14px; background: linear-gradient(180deg, #181a27, #141622); }
+html[data-theme="midnight"] .btn, html[data-theme="midnight"] input, html[data-theme="midnight"] select { border-radius: 9px; }
+html[data-theme="midnight"] .btn { background: #1b1e2d; font-weight: 500; }
+html[data-theme="midnight"] .btn.primary { background: var(--accent); box-shadow: 0 0 0 1px rgba(139, 123, 255, .4), 0 6px 18px rgba(139, 123, 255, .28); }
+html[data-theme="midnight"] .btn.link { background: none; }
+html[data-theme="midnight"] dialog { border-radius: 16px; background: #171927; }
+html[data-theme="midnight"] dialog::backdrop { background: rgba(4, 5, 10, .7); }
+html[data-theme="midnight"] .market-switch { background: #12141e; border-radius: 12px; }
+html[data-theme="midnight"] .market-switch button { border-radius: 9px; }
+html[data-theme="midnight"] .market-switch button[aria-pressed="true"] { background: #23263a; color: var(--text); box-shadow: inset 0 0 0 1px #34385a; }
+html[data-theme="midnight"] .stat .value { background: linear-gradient(90deg, #ffffff, #b9b0ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-theme="midnight"] .tl-date { border-radius: 11px; }
+html[data-theme="midnight"] .badge.ok { background: #10382f; color: #5fe3c0; }
+html[data-theme="midnight"] .tl-amt strong { color: #ffffff; }
+html[data-theme="midnight"] th { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+
+/* Material: the accent is orange, so "needs attention" markers use red to stay distinct from it */
+html[data-theme="material"] .dot-status.warn { background: var(--danger); }
+/* ...and the "all up to date" dot is green, since an orange dot reads as a warning */
+html[data-theme="material"] .dot-status.ok { background: #1a7f37; }
+
+/* Monospaced type needs a wider date column */
+html[data-theme="terminal"] { --tl-w: 76px; }
+
+
+/* Material: header page links are tabs; the current page is marked by an accent underline */
+html[data-theme="material"] .page-nav a { border-radius: 6px 6px 0 0; padding: 7px 12px; font-weight: 500; opacity: 1; color: var(--muted); background: none; }
+html[data-theme="material"] .page-nav a:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--accent); }
+html[data-theme="material"] .page-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent); }

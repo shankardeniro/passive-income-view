@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passive Income</title>
+<!-- Lets the page be added to an iPhone home screen and open like an app -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Passive Income">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="stylesheet" href="./style.css?v=6bfb2d4ca6">
+<link rel="stylesheet" href="./themes.css?v=6bfb2d4ca6">
+<script>
+  // Apply the saved design style before the page paints, to avoid a flash of the default.
+  // "?theme=name" shows a style without saving it (used by the style lab's previews).
+  window.previewTheme = new URLSearchParams(location.search).get('theme');
+  try {
+    const t = window.previewTheme || localStorage.getItem('theme');
+    if (t && t !== 'evergreen') document.documentElement.dataset.theme = t;
+  } catch (e) { /* storage unavailable */ }
+</script>
+</head>
+<body>
+<div id="lockScreen" class="lock-screen">
+  <form id="lockForm" class="lock-card">
+    <img src="./icon-180.png" alt="">
+    <h1>Passive Income</h1>
+    <p id="lockNote">Enter your password to view your snapshot.</p>
+    <input type="text" name="username" autocomplete="username" value="Passive Income" hidden>
+    <input id="lockPw" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required autofocus>
+    <label class="lock-remember"><input id="lockRemember" type="checkbox" checked> Remember on this device</label>
+    <button id="lockBtn" type="submit" class="btn primary">Unlock</button>
+    <p id="lockErr" role="alert"></p>
+  </form>
+</div>
+<div id="appShell" hidden>
+<header class="top">
+  <h1>Passive Income</h1>
+  <div class="top-actions">
+    <button class="btn icon bell" data-action="open-notifications" aria-label="Notifications" title="Notifications">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span id="bellCount" class="bell-count" hidden></span>
+    </button>
+    <button class="btn icon" data-action="open-settings" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+    <button class="btn small snapshot-only" data-action="lock-snapshot">Lock</button>
+    <button class="btn primary" data-action="open-add" aria-label="Add company">+ Add<span class="wide-only"> company</span></button>
+  </div>
+</header>
+
+<main>
+  <nav class="page-nav" aria-label="Pages">
+    <a href="#" data-page="overview">Overview</a>
+    <a href="#dividends" data-page="home">Dividends</a>
+    <a href="#interest" data-page="interest">Interest</a>
+    <a href="#companies" data-page="companies">Companies</a>
+  </nav>
+  <section id="alerts" class="alerts" hidden></section>
+  <div class="home-bar">
+    <div id="marketSwitch" class="market-switch" role="group" aria-label="Market"></div>
+    <div id="freshness" class="freshness"></div>
+  </div>
+  <div id="overviewPage"></div>
+  <div id="interestPage"></div>
+  <div id="markets" class="markets"></div>
+  <section id="upcomingHome" class="card"></section>
+  <div id="historyHome"></div>
+  <div id="yearsHome"></div>
+  <div id="splitHome"></div>
+  <section id="summary" aria-label="Summary"></section>
+</main>
+
+<!-- Add company -->
+<dialog id="addDialog">
+  <form id="addForm" method="dialog">
+    <h2>Add a company</h2>
+    <div class="seg" role="radiogroup" aria-label="Market">
+      <label><input type="radio" name="market" value="IN" checked><span>Indian</span></label>
+      <label><input type="radio" name="market" value="INTL"><span>International</span></label>
+    </div>
+    <label>Company name
+      <span class="row">
+        <input name="name" required placeholder="e.g. Reliance Industries, Volvo" autocomplete="off">
+        <button type="button" class="btn" data-action="search">Search</button>
+      </span>
+    </label>
+    <div id="searchResults" class="results"></div>
+    <div class="grid2">
+      <label>Shares you own today (optional) <input name="shares" type="number" min="0" step="any" placeholder="0"></label>
+      <label>Dividend currency <select name="currency"></select></label>
+    </div>
+    <p class="hint">Dividends are counted from today onward, using the number of shares you hold on each ex-dividend date. If you no longer own this company, leave the shares empty and use Add past dividend for what you received.</p>
+    <input type="hidden" name="symbol">
+    <input type="hidden" name="auto_symbol">
+    <input type="hidden" name="provider">
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+      <button type="submit" class="btn primary">Add company</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Company detail -->
+<dialog id="detailDialog" class="wide"><div id="detail"></div></dialog>
+
+<!-- Notification hub -->
+<dialog id="notifDialog">
+  <div class="notif-head">
+    <h2>Notifications</h2>
+    <button type="button" class="btn small" data-action="close-dialog">Close</button>
+  </div>
+  <p class="hint">New dividend announcements for your companies appear here as the app finds them.</p>
+  <div id="notifList" class="notif-list"></div>
+  <div class="dialog-actions">
+    <button type="button" class="btn small danger" data-action="clear-notifications" id="notifClear">Clear all</button>
+  </div>
+</dialog>
+
+<!-- Mark a dividend received / edit what was received -->
+<dialog id="receiveDialog">
+  <form id="receiveForm" method="dialog">
+    <h2 id="receiveTitle">Dividend received</h2>
+    <p class="hint" id="receiveInfo"></p>
+    <label><span id="receiveAmountLabel">Amount received</span>
+      <span class="row">
+        <input name="amount_received" type="number" min="0" step="any" required>
+        <select name="received_currency" aria-label="Currency of the amount received"></select>
+      </span>
+    </label>
+    <p class="hint">Enter what actually reached your account, after tax. This is the figure counted in your earned totals.</p>
+    <label>Date received <input name="pay_date" type="date" required></label>
+    <input type="hidden" name="dividend_id">
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- A dividend paid in the past, entered in one step -->
+<dialog id="pastDialog"><form id="pastForm" method="dialog"></form></dialog>
+
+<!-- Settings -->
+<dialog id="settingsDialog">
+  <form id="settingsForm" method="dialog">
+    <h2>Settings</h2>
+    <div class="live-only">
+      <label>Alert me this many days before an ex-date or payment
+        <input name="alert_days" type="number" min="0" max="90" step="1" required>
+      </label>
+      <label class="check"><input name="notifications" type="checkbox"> Desktop notifications (while the app is running)</label>
+      <button type="button" class="btn small" data-action="test-notify">Send a test notification</button>
+    </div>
+    <div id="phoneSection" hidden>
+      <hr>
+      <h3>iPhone access</h3>
+      <label class="check"><input id="phoneToggle" type="checkbox"> Let my phone open the tracker on home Wi-Fi</label>
+      <div id="phoneDetails"></div>
+    </div>
+    <div id="authSection" hidden>
+      <hr>
+      <h3>Password</h3>
+      <div id="authDetails"></div>
+    </div>
+    <div id="snapshotSection" hidden>
+      <hr>
+      <h3>View-only web snapshot</h3>
+      <div id="snapshotDetails"></div>
+    </div>
+    <hr class="live-only">
+    <h3>Appearance</h3>
+    <p class="hint">Pick a design style. It applies straight away so you can compare.<span class="live-only"> <a href="/lab">See all styles side by side</a></span></p>
+    <div id="themeGrid" class="theme-grid" role="group" aria-label="Design style"></div>
+    <div class="live-only">
+      <hr>
+      <p class="hint">Dividend data is looked up automatically: Indian companies from Groww, international companies from Avanza. Each company is re-checked every ten days while the app is running. Use "Check now" on the home screen to check sooner.</p>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn live-only" data-action="close-dialog">Cancel</button>
+      <button type="submit" class="btn primary live-only">Save</button>
+      <button type="button" class="btn snapshot-only" data-action="lock-snapshot">Lock</button>
+      <button type="button" class="btn primary snapshot-only" data-action="close-dialog">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden role="status"></div>
+</div>
+<script>window.SNAPSHOT_MODE = true;</script>
+<script src="./app.js?v=6bfb2d4ca6"></script>
+<script>
+(function () {
+  'use strict';
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  const IDB_NAME = 'passive-income-snapshot';
+  const IDB_STORE = 'keys';
+  const IDB_KEY = 'key';
+  function openKeyDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function loadSavedKey() {
+    try {
+      const db = await openKeyDb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch { return null; }
+  }
+  async function saveKey(record) {
+    try {
+      const db = await openKeyDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(record, IDB_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch { /* storage unavailable */ }
+  }
+  async function clearSavedKey() {
+    try {
+      const db = await openKeyDb();
+      await new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(IDB_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    } catch { /* storage unavailable */ }
+  }
+  window.__lockSnapshot = async () => {
+    await clearSavedKey();
+    window.__snapshotState = null;
+    location.reload();
+  };
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function formatExported(iso) {
+    if (!iso) return '';
+    const d = new Date(iso.length === 16 ? iso + ':00' : iso);
+    if (isNaN(d)) return iso;
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}, ${hh}:${mm}`;
+  }
+  async function decryptWithKey(payload, key) {
+    const plain = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b64ToBytes(payload.iv) },
+      key,
+      b64ToBytes(payload.ct)
+    );
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+  async function deriveKey(password, saltB64, iter) {
+    const base = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(password),
+      'PBKDF2',
+      false,
+      ['deriveKey']
+    );
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64ToBytes(saltB64), iterations: iter, hash: 'SHA-256' },
+      base,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+  }
+  function enterApp(data) {
+    window.__snapshotState = data;
+    document.getElementById('lockScreen').hidden = true;
+    document.getElementById('appShell').hidden = false;
+    window.__startSnapshotApp();
+  }
+  async function boot() {
+    const note = document.getElementById('lockNote');
+    const err = document.getElementById('lockErr');
+    const btn = document.getElementById('lockBtn');
+    const pwInput = document.getElementById('lockPw');
+    const remember = document.getElementById('lockRemember');
+    if (!window.crypto || !crypto.subtle) {
+      err.textContent = 'This browser needs HTTPS (or localhost) to unlock encrypted snapshots.';
+      btn.disabled = true;
+      return;
+    }
+    let payload;
+    try {
+      const res = await fetch('./data.enc.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      payload = await res.json();
+    } catch {
+      err.textContent = 'Could not load snapshot data. Check your connection and try again.';
+      btn.disabled = true;
+      return;
+    }
+    if (payload.exported_at) {
+      note.textContent = `View-only snapshot from ${formatExported(payload.exported_at)}.`;
+    }
+    const saved = await loadSavedKey();
+    if (saved && saved.salt === payload.salt && saved.key) {
+      try {
+        const data = await decryptWithKey(payload, saved.key);
+        enterApp(data);
+        return;
+      } catch {
+        await clearSavedKey();
+      }
+    }
+    document.getElementById('lockForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Unlocking…';
+      await new Promise((r) => setTimeout(r, 20));
+      try {
+        const key = await deriveKey(pwInput.value, payload.salt, payload.iter || 600000);
+        const data = await decryptWithKey(payload, key);
+        if (remember.checked) await saveKey({ salt: payload.salt, key });
+        else await clearSavedKey();
+        pwInput.value = '';
+        enterApp(data);
+      } catch {
+        err.textContent = 'That password is not right.';
+        btn.disabled = false;
+        btn.textContent = 'Unlock';
+        pwInput.select();
+      }
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
